@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Logger } from '../utils/logger';
 
 export const api = axios.create({
   baseURL: 'https://example.com/api',
@@ -9,48 +10,18 @@ export const api = axios.create({
 });
 
 
-/**
+ /**
  * REQUEST INTERCEPTOR
  */
+
 api.interceptors.request.use(
   config => {
-    console.log(
-      '\n================ REQUEST ================',
-    );
-
-    console.log(
-      'METHOD =>',
-      config.method?.toUpperCase(),
-    );
-
-    console.log(
-      'FULL URL =>',
-      `${config.baseURL}${config.url}`,
-    );
-
-    console.log(
-      'HEADERS =>',
-      config.headers,
-    );
-
-    console.log(
-      'BODY =>',
-      config.data,
-    );
-
-    console.log(
-      '=========================================\n',
-    );
-
+    Logger.request(config);
     return config;
   },
 
   error => {
-    console.log(
-      'REQUEST ERROR =>',
-      error,
-    );
-
+    Logger.error(error);
     return Promise.reject(error);
   },
 );
@@ -60,61 +31,12 @@ api.interceptors.request.use(
  */
 api.interceptors.response.use(
   response => {
-    console.log(
-      '\n================ RESPONSE ================',
-    );
-
-    console.log(
-      'URL =>',
-      `${response.config.baseURL}${response.config.url}`,
-    );
-
-    console.log(
-      'STATUS =>',
-      response.status,
-    );
-
-    console.log(
-      'RESPONSE DATA =>',
-      response.data,
-    );
-
-    console.log(
-      '==========================================\n',
-    );
-
+    Logger.response(response);
     return response;
   },
 
   error => {
-    console.log(
-      '\n================ API ERROR ================',
-    );
-
-    console.log(
-      'URL =>',
-      `${error.config?.baseURL}${error.config?.url}`,
-    );
-
-    console.log(
-      'STATUS =>',
-      error.response?.status,
-    );
-
-    console.log(
-      'ERROR RESPONSE =>',
-      error.response?.data,
-    );
-
-    console.log(
-      'MESSAGE =>',
-      error.message,
-    );
-
-    console.log(
-      '===========================================\n',
-    );
-
+    Logger.error(error);
     return Promise.reject(error);
   },
 );
